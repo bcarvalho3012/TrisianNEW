@@ -10,8 +10,8 @@ export const safeWorkspace = {
   truth: ['BP §4.1', '01 §20'],
   parts: [
     { name: 'The desktop', body: 'A Windows desktop in the cloud, built from one golden image. Your files and settings follow you in a managed profile; nothing else lives on the desktop.', byPlan: '', truth: ['BP §4.6'] },
-    { name: 'Microsoft 365', body: 'The license that comes with your plan, passed through with no markup.', byPlan: 'Business Premium on Core, E3 on Advanced, E5 on Enterprise.', truth: ['BP §5.1', 'BP §8.5'] },
-    { name: 'Security', body: 'Every access verified, data encrypted at rest and in transit, CIS-hardened images, and a published baseline kept free of drift.', byPlan: 'Dedicated host pools and Zero Trust architecture on Enterprise.', truth: ['BP §1.4', 'BP §2.4', 'BP §4.4', 'BP §5.1', '01 §20d'] },
+    { name: 'Microsoft 365', body: 'The license that comes with your plan, inside your price per user.', byPlan: 'Business Premium on Core, E3 on Advanced, E5 on Enterprise.', truth: ['BP §5.1', 'BP §8.1', 'BP §8.5'] },
+    { name: 'Security', body: 'Every access verified, data encrypted at rest and in transit, CIS-hardened images, and a published baseline kept free of drift.', byPlan: 'Zero Trust architecture on Enterprise.', truth: ['BP §1.4', 'BP §2.4', 'BP §4.4', 'BP §5.1', '01 §20d'] },
     { name: 'Monitoring', body: 'Automated, 24x7. Patching, re-imaging and scaling run on their own.', byPlan: '', truth: ['BP §4.4'] },
     { name: 'Compliance controls', body: 'Controls that support the frameworks your plan covers. We own the technical foundation; your program and your auditor stay yours.', byPlan: '', truth: ['BP §5.1', 'BP §10.3'] },
     { name: 'Support', body: 'One point of contact, one owner for every issue, a service desk from Level 1 to Level 3.', byPlan: 'A Named Technical Account Manager on Enterprise.', truth: ['BP §3.1', 'BP §3.3', 'BP §5.1'] },
@@ -182,17 +182,17 @@ export const plansPage = {
     title: 'Your monthly invoice',
     oursLabel: 'What you pay us for',
     items: [
-      { name: 'The platform fee', body: 'Per user, per month. Everything automated at your plan.', truth: ['BP §8.1'] },
+      { name: 'The platform fee', body: 'Per user, per month. Your Microsoft 365 license, and everything automated at your plan.', truth: ['BP §8.1', 'BP §8.5'] },
       { name: 'Support hours', body: 'For the work that needs a person.', truth: ['BP §8.1'] },
       { name: 'Projects', body: 'Quoted before they begin.', truth: ['BP §8.1'] },
       { name: 'Add-ons', body: 'If you want them.', truth: ['BP §8.1'] },
     ],
+    // One thing passes through, and the answer under it is about that one thing only.
     throughLabel: 'Passed through',
     through: [
       { name: 'Azure', body: 'Exactly what your subscription shows.', truth: ['BP §8.4'] },
-      { name: 'Microsoft 365 licenses', body: 'Passed through the same way.', truth: ['BP §8.5'] },
     ],
-    total: { label: 'Markup', value: '$0' },
+    total: { label: 'Markup on Azure', value: '$0' },
   },
   around: {
     heading: 'Around the platform',
@@ -203,8 +203,9 @@ export const plansPage = {
       { name: 'Retainers', body: 'Incident response on any plan. Out-of-hours cover for Core.', truth: ['BP §6.3'] },
     ],
   },
-  price: { question: 'Where’s the price?', body: 'Each plan has one price per user, per month. We quote it in writing with your assessment.', truth: ['BP §5.1'] },
+  price: { question: 'Where’s the price?', body: 'Each plan has one price per user, per month. We quote it in writing with your assessment.', covers: 'The price covers your Microsoft 365 license and the automated platform.', truth: ['BP §5.1', 'BP §8.1'] },
   questions: [
+    { question: 'What if we already pay for Microsoft 365?', answer: 'The overlap is credited.', body: 'If your current Microsoft 365 agreement is still running when you start, you receive a license transition credit for the overlap. It is a line on your invoice, and it ends when the old agreement ends.', truth: ['BP §8.5'] },
     { question: 'Which plan fits?', answer: 'The assessment recommends it.', body: 'It looks at where you stand on security, performance and compliance, and at what you answer to.', truth: ['BP §6.4'] },
     { question: 'What happens outside business hours?', answer: 'It depends on the plan.', body: 'Core is supported Monday to Friday, 9:00 AM to 5:00 PM, your local time. On Advanced and Enterprise, critical and high-impact incidents are covered 24/7. Platform monitoring is automated and runs 24x7 on every plan.', truth: ['BP §5.1', 'BP §4.4'] },
     { question: 'Why does Core stop at 300 users?', answer: 'Microsoft’s limit, not ours.', body: 'Microsoft 365 Business Premium stops at 300 seats. Past that, you move to Advanced.', truth: ['BP §5.1'] },

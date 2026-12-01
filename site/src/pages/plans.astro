@@ -76,7 +76,7 @@ const states = plans.states as Record<string, string>;
       <ul class="qa">
         <li>
           <p class="t-question">{c.price.question}</p>
-          <div class="qa__answer"><p class="t-h2">{c.price.body}</p><p class="t-h3" style="font-weight:300">Hours, not adjectives.</p></div>
+          <div class="qa__answer"><p class="t-h2">{c.price.body}</p><p class="t-lede measure">{c.price.covers}</p><p class="t-h3" style="font-weight:300">Hours, not adjectives.</p></div>
         </li>
         {c.questions.map((q) => (
           <li>

@@ -7,7 +7,10 @@ const dist = path.resolve('dist');
 const banned = [
   [/\b\d{2,3}(\.\d+)?\s?%\s*(uptime|availability)|\buptime\b|zero[- ]downtime|\balways[- ]on\b|\buninterrupted\b/i, 'availability claim'],
   [/\bnightly\b|every night|wiped? at midnight/i, 'desktops are not reset nightly: sessions end at sign-out'],
-  [/\bat cost\b|makes? nothing|zero[- ]margin/i, 'say "passed through, no markup"'],
+  [/\bat cost\b|makes? nothing|zero[- ]margin/i, 'say "Passthrough, no markup", and only of Azure'],
+  // The Microsoft 365 license is part of the platform fee. Only Azure is passed through.
+  [/Microsoft 365[^.]{0,90}(pass(ed|es)? through|passthrough|no markup)|licen[sc]es? (are |is )?pass(ed|es)? through|(?<!Azure )\bpassed through,? (with )?no markup/i, 'the Microsoft 365 license is part of the price per user; only Azure is passed through, and "no markup" is said of Azure by name'],
+  [/dedicated host pools?/i, 'not part of any plan'],
   [/HIPAA[- ]compliant|SOC ?2[- ]certified|keeps? you compliant|guarantee[sd]? compliance|\bBAA\b/i, 'compliance claim'],
   [/managed detection|\bMDR\b|threat hunting|\bour SOC\b/i, 'not a service on offer'],
   [/\b\d[\d,]*\+?\s+(clients|customers)\b/i, 'client count'],

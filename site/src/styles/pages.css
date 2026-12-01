@@ -31,7 +31,9 @@
    rests on the same bottom line. The left column is used instead of standing blank beside the tall thing. */
 .band__grid--aside { grid-template-rows: auto 1fr; }
 .band__grid--aside .band__head { grid-row: 1; }
-.band__grid--aside .band__body { grid-row: 1 / span 2; }
+/* Where the left column is the taller one, the figure sits level with its middle, not hung from the top
+   with a gap under it. */
+.band__grid--aside .band__body { grid-row: 1 / span 2; align-self: center; }
 .band__aside { grid-column: 1 / span 4; grid-row: 2; align-self: end; display: grid; gap: var(--s-4); }
 @media (max-width: 900px) {
   .band__grid--aside { grid-template-rows: none; }

@@ -1,7 +1,7 @@
 ---
-// The monthly invoice, drawn: what the client pays for running the workspace, and the two things that
-// only pass through. The pass-through lines are strips threaded through the sheet, sticking out at both
-// sides, so the idea is visible before a word is read. No amounts are shown.
+// The monthly invoice, drawn: the four things the client pays for, and the one thing that only passes
+// through. The pass-through line is a strip threaded through the sheet, sticking out at both sides, so
+// the idea is visible before a word is read. No amounts are shown.
 import { plansPage } from '../content/pages';
 interface Props { class?: string; }
 const { class: cls = '' } = Astro.props;
@@ -44,13 +44,13 @@ const id = `inv-${Math.random().toString(36).slice(2, 8)}`;
   .inv__name { font-weight: 500; letter-spacing: -.01em; }
   .inv__what { font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
 
-  /* The two that pass through: strips that enter on one side of the sheet and leave on the other. */
+  /* What passes through: a strip that enters on one side of the sheet and leaves on the other. */
   .inv__rows--through { display: grid; gap: 8px; }
   .inv__rows--through li { border-top: 0; margin-inline: calc(-1 * (var(--pad) + var(--out))); padding: 14px calc(var(--pad) + var(--out)); background: var(--tint-1); border-radius: 10px; box-shadow: 0 1px 0 color-mix(in srgb, var(--cobalt) 14%, transparent); }
   .inv__rows--through .inv__name { color: var(--cobalt-deep); }
   .inv__rows--through .inv__what { color: var(--ink); }
 
-  /* The answer belongs to the two strips above it, so it is set in their color, close under them, with no rule between. */
+  /* The answer belongs to the strip above it and names it, so it is set in its color, close under it, with no rule between. */
   .inv__total { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-5); }
   .inv__total span { font-size: var(--t-h3); font-weight: 300; letter-spacing: -.02em; color: var(--cobalt-deep); }
   .inv__total strong { font-size: var(--t-h1); font-weight: 600; letter-spacing: -.04em; line-height: .9; color: var(--cobalt); font-variant-numeric: tabular-nums; }

@@ -41,6 +41,6 @@
     { "label": "Infrastructure health monitoring", "part": "monitoring", "core": "addon", "advanced": "in", "enterprise": "in" },
     { "label": "User experience monitoring", "part": "monitoring", "core": "addon", "advanced": "addon", "enterprise": "in" },
     { "label": "Centralized threat detection and response", "part": "security", "core": "addon", "advanced": "addon", "enterprise": "in" },
-    { "label": "Dedicated host pools and Zero Trust architecture", "part": "security", "core": "no", "advanced": "no", "enterprise": "in" }
+    { "label": "Zero Trust architecture", "part": "security", "core": "no", "advanced": "no", "enterprise": "in" }
   ]
 }

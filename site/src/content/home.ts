@@ -7,7 +7,7 @@ export const hero = {
   lines: ['Your workspace,', 'answered in'],
   ink: 'advance',
   lede: 'We build your organization’s desktop environment in your own cloud, then run it for you: the desktop, Microsoft 365, security, monitoring, compliance controls and support. One accountable team. One price per user. A scope agreed in writing.',
-  facts: ['In business since 1998', 'ISO/IEC 27001:2022 certified', 'Built in your own cloud', 'Passthrough, no markup', 'From 50 users'],
+  facts: ['In business since 1998', 'ISO/IEC 27001:2022 certified', 'Built in your own cloud', 'Azure passed through, no markup', 'From 50 users'],
   signin: ['Good morning.', 'Signed in.', 'Your desktop is ready, built fresh from the golden image.', 'Your files and settings are where you left them.'],
   truth: ['BP §4.1', 'BP §1.4', 'BP §1.3', 'BP §10.1', 'BP §4.3', 'BP §8.4', 'BP §5.1', 'BP §4.6', '01 §20'],
 };
@@ -22,7 +22,7 @@ export const layers = {
   truth: ['BP §4.1', 'BP §4.7', 'BP §4.2'],
   items: [
     { id: 'desktop', title: 'The desktop', body: 'A Windows desktop in the cloud, delivered on Azure Virtual Desktop. Every one is built from the same golden image, so every desktop starts the same way.', detail: 'Your files and settings follow you in a managed profile.', truth: ['BP §4.3', 'BP §4.6', '01 §20c'] },
-    { id: 'm365', title: 'Microsoft 365', body: 'Mail, files and meetings, with the license that comes with your plan: Business Premium, E3 or E5. Passed through, no markup.', detail: 'One less agreement to manage.', truth: ['BP §5.1', 'BP §8.5'] },
+    { id: 'm365', title: 'Microsoft 365', body: 'Mail, files and meetings, with the license that comes with your plan: Business Premium, E3 or E5. It is part of your price per user.', detail: 'One less agreement to manage.', truth: ['BP §5.1', 'BP §8.1', 'BP §8.5'] },
     { id: 'security', title: 'Security', body: 'Every access is verified. Data is encrypted at rest and in transit. And the whole environment is held to a published security baseline that is applied and kept free of drift.', detail: 'Endpoint protection is included with your Microsoft 365 license.', truth: ['BP §1.4', 'BP §2.4', 'BP §4.4', 'BP §4.5'] },
     { id: 'monitoring', title: 'Monitoring', body: 'Platform monitoring is automated and runs 24x7. Patching, re-imaging and scaling happen on their own, on schedule.', detail: 'No one files a ticket for a patch.', truth: ['BP §4.4', 'BP §4.7'] },
     { id: 'compliance', title: 'Compliance controls', body: 'Technical controls that support the frameworks your plan covers, and a clear line between what we own and what stays with you.', detail: 'Six frameworks, by plan.', truth: ['BP §5.1', 'BP §10.3'] },
@@ -102,7 +102,7 @@ export const proof = {
   truth: [],
   exhibits: [
     { id: 'clean', title: 'A clean start, every sign-in', question: 'What happens to a desktop after someone has used it?', answer: 'It ends with the session.', body: 'Every sign-out ends the session, and the next sign-in starts clean from the golden image. People can’t install software or save files outside their profile, so nothing lives on the desktop in between. Their files and settings follow them in a managed profile.', note: 'On Azure Virtual Desktop, session hosts are created and removed with demand.', aside: 'Think of a hotel room: reset for the next guest. Your luggage is already in it.', check: 'Ask us to show you a sign-in.', truth: ['BP §4.6'] },
-    { id: 'passthrough', title: 'Passthrough, no markup', question: 'What are we actually paying for?', answer: 'Azure, at exactly what your subscription shows.', body: 'Your Azure subscription sits in your own tenant, and you pay exactly the amount shown on it. Microsoft 365 licenses pass through the same way. What you pay us for is running it.', note: '', aside: 'It’s a sentence worth asking any provider to put in writing.', check: 'Open your Azure subscription and compare.', truth: ['BP §8.4', 'BP §8.5', 'BP §8.1'] },
+    { id: 'passthrough', title: 'Passthrough, no markup', question: 'What are we actually paying for?', answer: 'Azure, at exactly what your subscription shows.', body: 'Your Microsoft 365 license is part of your plan’s price per user. Azure is separate: the subscription sits in your own tenant, and you pay exactly the amount shown on it.', note: '', aside: 'It’s a sentence worth asking any provider to put in writing.', check: 'Open your Azure subscription and compare.', truth: ['BP §8.4', 'BP §8.5', 'BP §8.1'] },
     { id: 'certified', title: 'Certified, and exact about it', question: 'What can you prove about yourselves?', answer: 'ISO/IEC 27001:2022.', body: 'Certified by an accredited certification body. The scope names Safe Workspace. Holding a certification and supporting yours are different statements. We keep them apart.', note: '', aside: '', check: 'The certificate details and how to verify them are on the Trust Center.', truth: ['BP §10.1', 'BP §10.2'] },
   ],
   hold: 'ISO/IEC 27001:2022',
